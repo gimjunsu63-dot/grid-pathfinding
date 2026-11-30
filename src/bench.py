@@ -210,7 +210,7 @@ DYNAMIC = {
     "alt_old": Spec(search_with, "exact_if_costs_rise",
                     prepare=partial(prepare_old_landmarks, count=DYNAMIC_LANDMARKS), heuristic=_h_state),
 }
-CHANGES = (0.1, 0.3, 0.5)
+CHANGES = (0.01, 0.03, 0.1, 0.3, 0.5)
 
 ROAD_LANDMARKS = 8
 ROAD_HOURS = (3, 6, 7, 8, 9, 10, 12, 15, 17, 18, 19, 21)

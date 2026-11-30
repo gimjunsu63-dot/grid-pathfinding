@@ -691,8 +691,9 @@ def _dy_style(alg):
 
 def chart_dy(table, out):
     changes = sorted(table)
-    ticks = changes
-    xfmt = lambda v: "0" if v == 0 else f"{abs(v):g}%"   # noqa: E731
+    # evenly spaced positions: on a linear axis 1% and 3% would sit on top of 0
+    ticks = list(range(len(changes)))
+    xfmt = lambda i: "0" if changes[round(i)] == 0 else f"{abs(changes[round(i)]):g}%"   # noqa: E731
     xlabel = "<- share of jams cleared            |            share of free road jammed ->"
     sub = ("City 200 x 200 with 20% jams. Old landmarks were measured before the change. "
            "Medians of 30 maps, random start and goal.")
@@ -700,7 +701,7 @@ def chart_dy(table, out):
                  subtitle=sub, xticks=ticks, xfmt=xfmt, width=760)
     for alg in DY_ALGS:
         color, dashed = _dy_style(alg)
-        p.line(changes, [table[c][alg]["time"] for c in changes], color, DY_NAMES[alg], dashed=dashed)
+        p.line(ticks, [table[c][alg]["time"] for c in changes], color, DY_NAMES[alg], dashed=dashed)
     (out / "DY_time.svg").write_text(p.render())
 
     q = LinePlot("After the traffic changes: heuristic accuracy", xlabel,
@@ -708,8 +709,8 @@ def chart_dy(table, out):
                  width=760, yfmt=lambda v: f"{v:.0%}")
     for alg in ("astar", "alt_new", "alt_old"):
         color, dashed = _dy_style(alg)
-        q.line(changes, [table[c][alg]["accuracy"] for c in changes], color, DY_NAMES[alg], dashed=dashed)
-    q.reference([changes[0], changes[-1]], [1.0, 1.0], "exact")
+        q.line(ticks, [table[c][alg]["accuracy"] for c in changes], color, DY_NAMES[alg], dashed=dashed)
+    q.reference([ticks[0], ticks[-1]], [1.0, 1.0], "exact")
     (out / "DY_accuracy.svg").write_text(q.render())
 
     cats = [dy_label(c).replace("jams cleared ", "cleared\n").replace("jams ", "jams\n") for c in changes]
