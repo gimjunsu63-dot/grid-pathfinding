@@ -2,7 +2,7 @@
 
 [![test](https://github.com/gimjunsu63-dot/grid-pathfinding/actions/workflows/test.yml/badge.svg)](https://github.com/gimjunsu63-dot/grid-pathfinding/actions/workflows/test.yml)
 
-2026-2 고급알고리즘 개인프로젝트 · 2026193209 김준수
+2026-2 고급알고리즘 개인프로젝트 · 김준수
 
 장애물이 있는 2차원 격자 지도에서 출발 칸부터 도착 칸까지 비용이 가장 작은 경로를 찾는 문제를,
 짐작(휴리스틱)에 쓰는 정보가 다른 세 방법으로 같은 조건에서 비교합니다.
