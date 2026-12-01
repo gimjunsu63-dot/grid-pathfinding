@@ -3,7 +3,7 @@
 #   make run          demo: BFS / Dijkstra / A* on small hand-made maps
 #   make maps         print a small sample of every map kind
 #   make test         unit tests
-#   make bench        all experiments -> results/*.csv (a few minutes)
+#   make bench        all experiments -> results/*.csv (about 40 minutes in Codespaces)
 #   make bench-quick  tiny version of every experiment -> results/quick/
 #   make figures      pictures of what each algorithm explored -> figures/maps/
 #   make analyze      charts + tables from results/*.csv -> figures/charts/, figures/RESULTS.md
